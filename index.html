@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Royal Essence Fragrances</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dark: #8B6914;
+      --black: #0A0A0A;
+      --dark: #111111;
+      --dark2: #1A1A1A;
+      --white: #F5F0E8;
+      --gray: #888;
+    }
+    body { background: var(--black); color: var(--white); font-family: 'Montserrat', sans-serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,10,0.95); border-bottom: 1px solid #2a2a2a;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 40px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 48px; width: 48px; object-fit: contain; border-radius: 50%; border: 1px solid var(--gold-dark); }
+    .nav-logo-text { font-family: 'Cinzel', serif; font-size: 14px; color: var(--gold); line-height: 1.2; }
+    .nav-logo-text span { display: block; font-size: 9px; letter-spacing: 3px; color: var(--gray); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--white); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-wa {
+      background: var(--gold); color: var(--black); border: none;
+      padding: 10px 18px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; cursor: pointer; text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-wa:hover { background: var(--gold-light); }
+    .hamburger { display: none; background: none; border: 1px solid var(--gold-dark); padding: 6px 10px; cursor: pointer; color: var(--gold); font-size: 18px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: radial-gradient(ellipse at 70% 50%, #1a1208 0%, #0A0A0A 60%);
+      padding: 120px 40px 80px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23C9A84C" stroke-width="0.1" opacity="0.3"/><circle cx="50" cy="50" r="30" fill="none" stroke="%23C9A84C" stroke-width="0.05" opacity="0.2"/></svg>') center/cover no-repeat;
+      opacity: 0.1;
+    }
+    .hero-content { max-width: 550px; position: relative; z-index: 2; }
+    .hero-eyebrow { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 4px; color: var(--gold); margin-bottom: 20px; }
+    .hero-title { font-family: 'Cinzel', serif; font-size: clamp(36px, 5vw, 60px); line-height: 1.1; margin-bottom: 8px; color: var(--white); }
+    .hero-title span { color: var(--gold); display: block; font-size: clamp(44px, 6vw, 72px); }
+    .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 3px; color: var(--gray); margin: 20px 0 36px; text-transform: uppercase; font-weight: 300; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--black); border: none;
+      padding: 14px 32px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      background: transparent; color: var(--gold); border: 1px solid var(--gold-dark);
+      padding: 14px 32px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--gold-dark); color: var(--white); }
+    .hero-perfumes {
+      position: absolute; right: 5%; bottom: 0; top: 80px;
+      display: flex; align-items: flex-end; gap: 20px; z-index: 2;
+    }
+    .hero-bottle { text-align: center; opacity: 0.85; }
+    .hero-bottle img { height: 300px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(201,168,76,0.3)); }
+    .hero-bottle:nth-child(2) img { height: 350px; }
+
+    /* FEATURES BAR */
+    .features-bar {
+      background: var(--dark2); border-top: 1px solid #222; border-bottom: 1px solid #222;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      padding: 0;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 24px 28px; border-right: 1px solid #222;
+    }
+    .feature-item:last-child { border-right: none; }
+    .feature-icon { font-size: 28px; color: var(--gold); flex-shrink: 0; }
+    .feature-text strong { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1px; color: var(--white); display: block; margin-bottom: 3px; }
+    .feature-text span { font-size: 10px; color: var(--gray); }
+
+    /* COLLECTION */
+    .collection { padding: 80px 40px; background: var(--black); }
+    .section-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 4px; color: var(--gold); text-align: center; margin-bottom: 10px; }
+    .section-title { font-family: 'Cinzel', serif; font-size: clamp(28px, 4vw, 42px); text-align: center; color: var(--white); margin-bottom: 8px; }
+    .section-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 50px; }
+    .section-divider::before, .section-divider::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--gold-dark); }
+    .section-divider span { color: var(--gold); font-size: 16px; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 20px; }
+    .product-card {
+      background: var(--dark2); border: 1px solid #222; overflow: hidden;
+      transition: border-color .3s, transform .3s; cursor: pointer; text-decoration: none; color: inherit;
+      display: block;
+    }
+    .product-card:hover { border-color: var(--gold-dark); transform: translateY(-4px); }
+    .product-img {
+      aspect-ratio: 1; background: linear-gradient(135deg, #1a1208, #0d0d0d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 60px; position: relative; overflow: hidden;
+    }
+    .product-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.5), transparent);
+    }
+    .product-info { padding: 14px; }
+    .product-num { font-size: 9px; color: var(--gold); letter-spacing: 2px; font-family: 'Cinzel', serif; margin-bottom: 4px; }
+    .product-name { font-family: 'Cinzel', serif; font-size: 12px; color: var(--white); margin-bottom: 4px; }
+    .product-price { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .btn-order {
+      display: block; width: 100%; background: transparent; border: 1px solid var(--gold-dark);
+      color: var(--gold); font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px;
+      padding: 8px; cursor: pointer; text-align: center; text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-order:hover { background: var(--gold); color: var(--black); }
+
+    /* ABOUT */
+    .about { padding: 80px 40px; background: var(--dark2); border-top: 1px solid #222; }
+    .about-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .about-logo { font-size: 40px; margin-bottom: 20px; }
+    .about-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: var(--gold); margin-bottom: 20px; }
+    .about-text { font-size: 13px; color: var(--gray); line-height: 1.9; max-width: 600px; margin: 0 auto 40px; }
+    .about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; }
+    .about-stat { padding: 24px; border: 1px solid #2a2a2a; }
+    .about-stat-icon { font-size: 28px; color: var(--gold); margin-bottom: 10px; }
+    .about-stat strong { font-family: 'Cinzel', serif; font-size: 12px; color: var(--white); display: block; margin-bottom: 4px; }
+    .about-stat span { font-size: 10px; color: var(--gray); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid #222; padding: 30px 40px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-size: 10px; color: var(--gray); }
+    .footer-contact { display: flex; align-items: center; gap: 16px; }
+    .footer-contact a { font-size: 11px; color: var(--gold); text-decoration: none; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+    .footer-social { font-size: 10px; color: var(--gray); letter-spacing: 2px; font-family: 'Cinzel', serif; }
+
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: repeat(2,1fr); }
+      .features-bar { grid-template-columns: repeat(2,1fr); }
+      .feature-item:nth-child(2) { border-right: none; }
+      .hero-perfumes { display: none; }
+      .hero { padding-top: 100px; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .collection { padding: 60px 20px; }
+      .about { padding: 60px 20px; }
+      footer { padding: 24px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ORDER MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); z-index: 999;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--dark2); border: 1px solid var(--gold-dark);
+      padding: 40px; max-width: 420px; width: 90%; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none; color: var(--gray); font-size: 22px; cursor: pointer;
+    }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+    .modal-product { font-size: 11px; color: var(--gray); letter-spacing: 2px; margin-bottom: 24px; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; background: var(--black); border: 1px solid #333; color: var(--white);
+      padding: 12px 14px; font-family: 'Montserrat', sans-serif; font-size: 12px;
+      margin-bottom: 14px; outline: none;
+    }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--gold-dark); }
+    .modal label { font-size: 10px; color: var(--gray); letter-spacing: 1px; display: block; margin-bottom: 4px; }
+    .modal-btn {
+      width: 100%; background: var(--gold); color: var(--black); border: none;
+      padding: 14px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px;
+      cursor: pointer; margin-top: 8px;
+    }
+    .modal-btn:hover { background: var(--gold-light); }
+    .modal-wa {
+      width: 100%; background: #25D366; color: white; border: none;
+      padding: 12px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    select option { background: var(--dark2); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div style="width:48px;height:48px;background:#1a1208;border:1px solid var(--gold-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;color:var(--gold);font-size:14px;font-weight:700;">RF</div>
+    <div class="nav-logo-text">Royal Essence<span>FRAGRANCES</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="#collection">COLLECTION</a></li>
+    <li><a href="#about">ABOUT US</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <a href="https://wa.me/94728674298" class="nav-wa" target="_blank">
+    <span>💬</span> WHATSAPP ORDER<br><small>+94 72 867 4298</small>
+  </a>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ PREMIUM HANDCRAFTED LUXURY</p>
+    <h1 class="hero-title">WEAR CONFIDENCE,<span>WEAR ROYAL ESSENCE</span></h1>
+    <p class="hero-sub">Premium Handcrafted Luxury Perfumes<br>Made for Elegance and Confidence.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary">🛍 SHOP NOW</a>
+      <a href="https://wa.me/94728674298" class="btn-outline" target="_blank">💬 WHATSAPP ORDER</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+  <div class="feature-item">
+    <div class="feature-icon">🚚</div>
+    <div class="feature-text"><strong>ISLANDWIDE DELIVERY</strong><span>Fast & Reliable</span></div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">💵</div>
+    <div class="feature-text"><strong>CASH ON DELIVERY</strong><span>Pay when you receive</span></div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">⏱</div>
+    <div class="feature-text"><strong>2–3 WORKING DAYS</strong><span>Quick Delivery</span></div>
+  </div>
+  <div class="feature-item">
+    <div class="feature-icon">🎁</div>
+    <div class="feature-text"><strong>FREE DELIVERY ABOVE</strong><span>Rs. 10,000</span></div>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <p class="section-label">OUR COLLECTION</p>
+  <h2 class="section-title">LUXURY PERFUMES</h2>
+  <div class="section-divider"><span>✦</span></div>
+
+  <div class="products-grid" id="products-grid">
+    <!-- Dynamically generated -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-logo">👑</div>
+    <p class="about-tagline">Luxury in Every Spray</p>
+    <p class="about-text">
+      Royal Essence Fragrances brings you premium luxury perfumes crafted with the finest fragrance oils for long-lasting performance and elegance.
+    </p>
+    <div class="about-stats">
+      <div class="about-stat"><div class="about-stat-icon">💎</div><strong>PREMIUM QUALITY</strong><span>Finest fragrance oils sourced globally.</span></div>
+      <div class="about-stat"><div class="about-stat-icon">🕰</div><strong>LONG LASTING</strong><span>Up to 18hrs+ of lasting scent.</span></div>
+      <div class="about-stat"><div class="about-stat-icon">🌿</div><strong>HANDCRAFTED</strong><span>Made with passion in Sri Lanka.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <span class="footer-contact">
+      <a href="tel:+94728674298">📞 +94 72 867 4298</a>
+      <a href="https://wa.me/94728674298" target="_blank">💬 WhatsApp</a>
+    </span>
+    <p class="footer-copy">© 2024 Royal Essence Fragrances. All Rights Reserved.</p>
+    <span class="footer-social">FOLLOW US</span>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 class="modal-title">PLACE ORDER</h2>
+    <p class="modal-product" id="modal-product-name">Secret Crush 69 – Rs. 4,500/-</p>
+    <label>Full Name</label>
+    <input type="text" id="order-name" placeholder="Your full name"/>
+    <label>Phone Number</label>
+    <input type="tel" id="order-phone" placeholder="+94 7X XXX XXXX"/>
+    <label>Delivery Address</label>
+    <textarea id="order-address" rows="2" placeholder="Full delivery address"></textarea>
+    <label>Quantity</label>
+    <select id="order-qty">
+      <option value="1">1 Bottle</option>
+      <option value="2">2 Bottles</option>
+      <option value="3">3 Bottles</option>
+    </select>
+    <button class="modal-wa" onclick="orderViaWhatsApp()">💬 Order via WhatsApp</button>
+    <p style="font-size:9px;color:var(--gray);text-align:center;margin-top:10px;letter-spacing:1px;">Cash on Delivery Available Island-wide</p>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id: 1, name: "SECRET CRUSH 69", price: 4500, emoji: "🌹" },
+  { id: 2, name: "NOCHE DE VALENCIA", price: 4500, emoji: "🍊" },
+  { id: 3, name: "THE DIRECTOR", price: 4500, emoji: "🪵" },
+  { id: 4, name: "THE CHAIRMAN", price: 4500, emoji: "🍎" },
+  { id: 5, name: "DORA HQ", price: 4500, emoji: "💜" },
+  { id: 6, name: "SEDUCTRA", price: 4500, emoji: "✨" },
+  { id: 7, name: "SANDAL AMG", price: 4500, emoji: "🪵" },
+  { id: 8, name: "HOTLINE 07", price: 4500, emoji: "🌺" },
+  { id: 9, name: "FLEUR LUXEY", price: 4500, emoji: "🌸" },
+  { id: 10, name: "LADY GRACE", price: 4500, emoji: "🌷" }
+];
+
+let currentProduct = null;
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map((p, i) => `
+    <div class="product-card" onclick="openModal(${i})">
+      <div class="product-img" style="font-size:64px;">${p.emoji}</div>
+      <div class="product-info">
+        <p class="product-num">${String(p.id).padStart(2,'0')}.</p>
+        <p class="product-name">${p.name}</p>
+        <p class="product-price">Rs. ${p.price.toLocaleString()}/-</p>
+        <button class="btn-order" onclick="event.stopPropagation();openModal(${i})">ORDER NOW ▸</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openModal(idx) {
+  currentProduct = products[idx];
+  document.getElementById('modal-product-name').textContent = `${currentProduct.name} – Rs. ${currentProduct.price.toLocaleString()}/-`;
+  document.getElementById('orderModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('orderModal').classList.remove('open');
+}
+document.getElementById('orderModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function orderViaWhatsApp() {
+  const name = document.getElementById('order-name').value.trim();
+  const phone = document.getElementById('order-phone').value.trim();
+  const address = document.getElementById('order-address').value.trim();
+  const qty = document.getElementById('order-qty').value;
+  if (!name || !phone || !address) { alert('කරුණාකර සියලු තොරතුරු සම්පූර්ණ කරන්න / Please fill all fields'); return; }
+  const total = currentProduct.price * parseInt(qty);
+  const msg = `🛍 *NEW ORDER - Royal Essence Fragrances*\n\n*Product:* ${currentProduct.name}\n*Price:* Rs. ${currentProduct.price.toLocaleString()}/- each\n*Quantity:* ${qty}\n*Total:* Rs. ${total.toLocaleString()}/-\n\n*Customer Name:* ${name}\n*Phone:* ${phone}\n*Delivery Address:* ${address}\n\n_Payment: Cash on Delivery_`;
+  window.open(`https://wa.me/94728674298?text=${encodeURIComponent(msg)}`, '_blank');
+  closeModal();
+}
+
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:#111;padding:20px;gap:20px;z-index:99;';
+  }
+}
+
+renderProducts();
+</script>
+</body>
+</html>
